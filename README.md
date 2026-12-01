@@ -3,8 +3,8 @@
 Custom firmware and CHIRP support for the **Radtel RT-830**, with expanded receive/VFO coverage, full-resolution frequency display, channel names, four modulation modes, and additional radio controls exposed through CHIRP.
 
 > **Current public release:** v1.0.0  
-> **Firmware updater:** `firmware/Radtel_RT830_Custom_Firmware_Updater_v1.0.0.exe`  
-> **CHIRP driver:** `chirp/radtel_rt830_custom.py`
+> **Firmware updater:** [Radtel RT-830 Custom Firmware v1.0.0](https://github.com/mjwgeek/Radtel-RT830-Custom-Firmware/releases/download/V1.0.0/Radtel.RT-830.Custom.Firmware.v1.0.0.exe)  
+> **CHIRP driver:** `chirp/radtel_rt830_custom_driver.py`
 
 > **Development note:** Experimental `v1.1.x` builds are currently being tested on real RT-830 hardware and are not yet published here as the stable updater. Current development work includes receive-only USB/LSB, RF gain control and AM overload mitigation, faster scanning, and restoration of custom receive/gain state after scanning. The public updater in this repository remains `v1.0.0` until the experimental work is considered ready for release.
 
@@ -98,14 +98,14 @@ The included custom CHIRP driver supports:
 - 18–620 MHz and 840–1200 MHz receive coverage
 - FM / NFM / AM / NAM
 - 8-character channel names
-- Simplex, `+`, `-`, and split TX frequencies
+- Simplex, `+`, `-`, and split TX frequencies, plus receive-only (`off`) memories
 - CTCSS
 - DCS
 - Cross-mode tones
 - All three-digit octal DCS values `000–777`
 - High / Low power
 - Scan skip
-- TX Limit
+- TX Limit (TX inhibit; also applied to receive-only memories)
 - Encryption / hopping field
 - DCS standard and data fields
 - Reading and writing the matching custom EEPROM image
@@ -195,7 +195,7 @@ Firmware flashing always carries some risk. Use this software at your own discre
 Use:
 
 ```text
-chirp/radtel_rt830_custom.py
+chirp/radtel_rt830_custom_driver.py
 ```
 
 This driver is intended to be loaded as a **custom/experimental CHIRP driver** and used with the matching custom firmware.
@@ -247,7 +247,7 @@ SHA-256  90b3cbeca909ee083de175611d7f1b17472b2a7b6d43a83c78955b7a1d070d84
 ### CHIRP driver
 
 ```text
-SHA-256  3a4a484a8692dab5723738637871240f5861f4cc4cfba32231689e76f03adc97
+SHA-256  a31e4095aefaa86b1bb36dfc76e41f582eface77cbdd7d9718f4402dd02c5f01
 ```
 
 ## Project status
